@@ -67,5 +67,3 @@ if __name__ == "__main__":
    print(f"✅ total records extracted: {len(gdp_data)}")
    save_raw_data(gdp_data)
    save_log(len(gdp_data))
-
-
