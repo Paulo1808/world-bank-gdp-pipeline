@@ -1,16 +1,20 @@
-# world-bank-gdp-pipeline
-End-to-end data pipeline using World Bank API to analyze GDP by country and year.
+# World Bank GDP Pipeline
 
-# World Bank GDP Data Pipeline
+Pipeline ETL em Python que coleta o PIB (US$ correntes) de países pela API do Banco Mundial, trata os dados com pandas e carrega em SQL Server.
 
-This project builds an end-to-end data pipeline using the World Bank API
-to collect, clean, and analyze GDP data by country and year.
+## Fluxo
+API do Banco Mundial → data/raw (JSON) → data/processed (CSV) → SQL Server (tabela gdp_data)
 
-## Data Source
-World Bank Indicators API
+## Como executar
+1. pip install -r requirements.txt
+2. python src/extract_gdp.py
+3. python src/transform_gdp.py
+4. Crie a tabela (sql/create_table.sql) e rode python src/load_gdp_sql.py
 
-## Indicator
-- GDP (NY.GDP.MKTP.CD)
+## Detalhes
+- Indicador: NY.GDP.MKTP.CD
+- Países: BR, US, CN, IN, DE | Período: 1960–2024 (325 registros)
+- Página 244 da API ignorada: [explique o motivo]
 
-## Status
-Project initialization and data source analysis.
+## Tecnologias
+Python, pandas, requests, pyodbc, SQL Server
